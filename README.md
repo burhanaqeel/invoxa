@@ -1,32 +1,77 @@
 # Invoxa
 
-A single-user invoicing app built with React, TypeScript and Vite. Run with Node 24 and a current browser.
+Create invoices, preview A4 PDFs, and track payments in your browser. Invoxa is a single-user app built with React and TypeScript. It runs without an account, a database server, or API keys.
+
+[Quick start](#quick-start) · [Invoice editor](#invoice-editor) · [Development](#development) · [Contributing](CONTRIBUTING.md) · [ISC license](LICENSE)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+  <img src="docs/images/dashboard-light.png" alt="Invoxa dashboard with totals for invoiced, paid, outstanding and overdue amounts above a searchable invoice list">
+</picture>
+
+*The screenshots use fictional billing details. A new workspace starts empty.*
+
+## Quick start
+
+Install [Node.js 24](https://nodejs.org/en/download) with npm and use a current browser.
 
 ```sh
+git clone https://github.com/burhanaqeel/invoxa.git
+cd invoxa
 npm ci
 npm run dev
 ```
 
-Run `npm run build` to type-check and create the static site in `dist`. Serve it on localhost or over HTTPS. The PDF renderer and bundled fonts are loaded on demand.
+Open the local URL printed by Vite, usually [http://localhost:5173](http://localhost:5173).
 
-## Workflow
+> [!IMPORTANT]
+> Invoxa saves records in your browser’s local storage. Use the same browser profile and URL to return to your workspace. Changing the hostname or port opens a separate workspace. Clearing site data deletes saved records. Keep copies of important PDFs. CSV exports contain summaries and cannot restore the workspace.
 
-- The interface follows your system theme until you choose Light or Dark in the sidebar or use the mobile header switch. The preference is saved across tabs and visits. The invoice preview and exported pages stay white in both themes.
-- Set a business profile, currency, template and default payment terms in Settings. Each saved invoice retains a snapshot of its details.
-- The workspace starts empty. Add clients and products directly or save them through invoices. Changes in the directories do not change old invoices.
-- Save incomplete work with Save draft. Select Unpaid or Paid to finalize a draft. An unpaid balance past the due date appears as Overdue. Marking a record Paid settles the full total.
-- Summary cards use the selected issue-date period and currency. Outstanding includes overdue balances. Paid includes partial payments. Table filters are independent of the summary.
-- Item discounts are percentages. The overall discount is allocated across discounted line amounts before item tax. Shipping is untaxed. Rounding uses half-up at currency precision. Line totals include both discounts and tax.
-- Storage is local to this browser and origin. There is no account, server sync or automatic backup. Clearing site data removes records. Download PDFs and export CSV regularly. CSV is a summary, not a restorable database backup.
+## Invoice editor
 
-## Verification
+1. In **Settings**, add your business details and logo. Choose a default currency, template, and payment terms.
+2. Select **New invoice**. Enter a client, add products or services, and adjust quantities, discounts, tax rates, and shipping.
+3. Choose **Modern**, **Minimal**, **Corporate**, **Elegant**, or **Creative**. The preview renders the same A4 document you can print or download.
+4. Choose **Save draft** to finish later, or **Save invoice** to keep the completed record. Record partial payments under **Amount paid** or use **Mark paid** to settle the balance.
 
-```sh
-npm test
-npx playwright install chromium
-npm run smoke
-node smoke.mjs chromium light
-```
+<details>
+<summary>See the editor and live PDF preview</summary>
 
-The smoke test builds the app and runs Chromium in a fresh profile against a temporary local preview server. It verifies the directory workflow, empty states, A4 output for all five templates, validation, saved branding, invoice management, filters, CSV export, workspace migration, multi-page preview and responsive widths. To run the same suite in other engines, install them with `npx playwright install firefox webkit` and run `node smoke.mjs firefox` and `node smoke.mjs webkit` after building.
+![Dark-mode invoice editor beside a white A4 preview with two line items and the balance due](docs/images/editor.png)
 
+</details>
+
+## Managing invoices
+
+- **Dashboard** — Review totals by issue date and currency. Paid includes partial payments, outstanding includes overdue balances, and drafts are excluded. Currencies stay separate.
+- **Invoices** — Search by client or invoice number, filter by date or status, and edit, duplicate, or delete records. Select rows to export a subset, or export all matching invoices.
+- **Clients and products** — Reuse billing details, prices, and tax rates. Directory edits leave saved invoices unchanged.
+
+### How totals work
+
+Invoxa applies each line’s discount, distributes the overall discount across the remaining amounts, and then calculates each line’s tax. Shipping is added afterward. Amounts use decimal arithmetic and round half up to the currency’s precision.
+
+For example, a $500 invoice with a 10% overall discount and 10% tax comes to $495 before shipping. Add $10 shipping and subtract a $100 payment, and **$405 remains due**.
+
+## Development
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm test` | Run calculation, validation, and data migration tests |
+| `npm run build` | Type-check the app and build the static site in `dist/` |
+| `npm run preview` | Serve the latest build locally |
+| `npm run smoke` | Build and run the Chromium browser tests |
+| `npm run format` | Format the source and tests with Prettier |
+
+Install Chromium once with `npx playwright install chromium` before running the browser tests. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full browser and theme matrix.
+
+To self-host, serve the contents of `dist/` at the root of an HTTPS origin. The app generates PDFs on the device. Hosting the site does not sync invoices between browsers or provide backups.
+
+## Contributing
+
+[Report a bug or suggest a feature](https://github.com/burhanaqeel/invoxa/issues/new/choose), or read the [contribution guide](CONTRIBUTING.md) to get started. Please use fictional invoice details in public reports and screenshots.
+
+## License
+
+[ISC](LICENSE) © 2026 Burhan Aqeel.

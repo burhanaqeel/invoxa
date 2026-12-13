@@ -1,7 +1,7 @@
 {
   "name": "invoice-generator",
   "version": "1.0.0",
-  "description": "Invoxa invoice generator",
+  "description": "Create invoices, preview A4 PDFs, and track payments in your browser. Built with React and TypeScript.",
   "scripts": {
     "test": "node --test tests.mjs",
     "dev": "vite",
@@ -29,5 +29,13 @@
     "prettier": "^3.10.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/burhanaqeel/invoxa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/burhanaqeel/invoxa/issues"
+  },
+  "homepage": "https://github.com/burhanaqeel/invoxa#readme"
 }
