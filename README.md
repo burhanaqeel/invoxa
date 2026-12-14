@@ -2,6 +2,8 @@
 
 Create invoices, preview A4 PDFs, and track payments in your browser. Invoxa is a single-user app built with React and TypeScript. It runs without an account, a database server, or API keys.
 
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white) [![License: ISC](https://img.shields.io/badge/license-ISC-blue?style=flat)](LICENSE)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
   <img src="docs/images/dashboard-light.png" alt="Invoxa dashboard with totals for invoiced, paid, outstanding and overdue amounts above a searchable invoice list">
@@ -65,6 +67,10 @@ For example, a $500 invoice with a 10% overall discount and 10% tax comes to $49
 Install Chromium once with `npx playwright install chromium` before running the browser tests. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full browser and theme matrix.
 
 To self-host, serve the contents of `dist/` at the root of an HTTPS origin. The app generates PDFs on the device. Hosting the site does not sync invoices between browsers or provide backups.
+
+## Built with
+
+React, TypeScript and Vite, with pdfmake for PDF output, PDF.js for previews and decimal.js for money math. Browser tests use Playwright.
 
 ## Contributing
 
