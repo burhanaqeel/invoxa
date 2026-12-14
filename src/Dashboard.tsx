@@ -481,7 +481,7 @@ export function Dashboard({
           )}
           <footer className="between">
             <span>
-              Showing {rows.length ? offset + 1 : 0}–{offset + shown.length} of{" "}
+              Showing {rows.length ? offset + 1 : 0} to {offset + shown.length} of{" "}
               {rows.length} invoices
             </span>
             <div className="row">

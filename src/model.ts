@@ -14,7 +14,7 @@ export const fmt = (v: string) =>
         day: "numeric",
         year: "numeric",
       })
-    : "—";
+    : "-";
 export const statuses = ["Draft", "Unpaid", "Paid", "Overdue"];
 export const templates = [
   "Modern",

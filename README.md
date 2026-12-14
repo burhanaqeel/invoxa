@@ -2,8 +2,6 @@
 
 Create invoices, preview A4 PDFs, and track payments in your browser. Invoxa is a single-user app built with React and TypeScript. It runs without an account, a database server, or API keys.
 
-[Quick start](#quick-start) · [Invoice editor](#invoice-editor) · [Development](#development) · [Contributing](CONTRIBUTING.md) · [ISC license](LICENSE)
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
   <img src="docs/images/dashboard-light.png" alt="Invoxa dashboard with totals for invoiced, paid, outstanding and overdue amounts above a searchable invoice list">
@@ -43,9 +41,9 @@ Open the local URL printed by Vite, usually [http://localhost:5173](http://local
 
 ## Managing invoices
 
-- **Dashboard** — Review totals by issue date and currency. Paid includes partial payments, outstanding includes overdue balances, and drafts are excluded. Currencies stay separate.
-- **Invoices** — Search by client or invoice number, filter by date or status, and edit, duplicate, or delete records. Select rows to export a subset, or export all matching invoices.
-- **Clients and products** — Reuse billing details, prices, and tax rates. Directory edits leave saved invoices unchanged.
+- **Dashboard:** Review totals by issue date and currency. Paid includes partial payments, outstanding includes overdue balances, and drafts are excluded. Currencies stay separate.
+- **Invoices:** Search by client or invoice number, filter by date or status, and edit, duplicate, or delete records. Select rows to export a subset, or export all matching invoices.
+- **Clients and products:** Reuse billing details, prices, and tax rates. Directory edits leave saved invoices unchanged.
 
 ### How totals work
 
@@ -74,4 +72,4 @@ To self-host, serve the contents of `dist/` at the root of an HTTPS origin. The 
 
 ## License
 
-[ISC](LICENSE) © 2026 Burhan Aqeel.
+ISC. See [LICENSE](LICENSE).

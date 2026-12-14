@@ -28,7 +28,7 @@ export function pdf(i: Invoice) {
   const party = (c: Invoice["client"], heading: string, website = "") => ({
     stack: [
       label(heading),
-      { text: c.name || "—", fontSize: 13, bold: true },
+      { text: c.name || "-", fontSize: 13, bold: true },
       ...[
         c.address,
         c.email,
@@ -107,7 +107,7 @@ export function pdf(i: Invoice) {
           ...i.items.map((x, k) => [
             {
               stack: [
-                { text: x.name || "—", bold: true },
+                { text: x.name || "-", bold: true },
                 { text: x.description, color: "#667085", fontSize: 9 },
               ],
             },
