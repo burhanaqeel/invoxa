@@ -40,10 +40,10 @@ export function Welcome({
         </div>
       </div>
       <img
-        src={"/" + kind.toLowerCase() + ".png"}
+        src={"/" + kind.toLowerCase() + ".webp"}
         alt=""
-        width="1536"
-        height="1024"
+        width="1200"
+        height="800"
       />
     </section>
   );
