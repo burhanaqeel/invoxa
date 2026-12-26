@@ -1,5 +1,5 @@
 {
-  "name": "invoice-generator",
+  "name": "invoxa",
   "version": "1.0.0",
   "description": "Create invoices, preview A4 PDFs, and track payments in your browser. Built with React and TypeScript.",
   "scripts": {

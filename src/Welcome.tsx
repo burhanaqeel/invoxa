@@ -40,7 +40,7 @@ export function Welcome({
         </div>
       </div>
       <img
-        src={"/" + kind.toLowerCase() + ".webp"}
+        src={`${import.meta.env.BASE_URL}${kind.toLowerCase()}.webp`}
         alt=""
         width="1200"
         height="800"
